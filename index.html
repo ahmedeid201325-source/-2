@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كرستال للعطور - اطلب أونلاين</title>
+    <link rel="icon" type="image/jpeg" href="FB_IMG_1798164563792.jpg?v=2">
+    <link rel="shortcut icon" type="image/jpeg" href="FB_IMG_1798164563792.jpg?v=2">
+    <link rel="apple-touch-icon" href="FB_IMG_1798164563792.jpg?v=2">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f4f6f9 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 16px 12px 96px;
+        }
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #ffffff;
+            border: 1.5px solid #d4af37;
+            border-radius: 20px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+            margin-bottom: 16px;
+        }
+        .header video {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .header h1 {
+            color: #b8860b;
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .search-box {
+            margin-bottom: 12px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            background: #ffffff;
+        }
+        .search-box input:focus {
+            border-color: #d4af37;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #d4af37;
+            background: #ffffff;
+            color: #b8860b;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #c59b27, #e5c158);
+            color: #ffffff;
+            border-color: transparent;
+        }
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .product-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .product-cat {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid #d4af37;
+            background: #ffffff;
+            color: #b8860b;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:active {
+            background: #d4af37;
+            color: #ffffff;
+        }
+        .qty-val {
+            min-width: 22px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: #ffffff;
+            border-top: 2px solid #d4af37;
+            padding: 12px 16px;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+            z-index: 100;
+        }
+        .cart-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cart-info {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .cart-info span {
+            color: #b8860b;
+        }
+        .wa-btn {
+            background: #25D366;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .wa-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <video poster="FB_IMG_1798164563792.jpg" controls playsinline>
+                <source src="intro.mp4" type="video/mp4">
+            </video>
+            <h1>كرستال للعطور</h1>
+            <p>اختار العطور وحدد الكمية واطلب مباشرة على واتساب</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن اسم العطر..." oninput="renderProducts()">
+        </div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="setCategory('all', this)">الكل</button>
+            <button type="button" class="tab-btn" onclick="setCategory('رجالي', this)">رجالي</button>
+            <button type="button" class="tab-btn" onclick="setCategory('حريمي', this)">حريمي</button>
+            <button type="button" class="tab-btn" onclick="setCategory('شرقي / للجنسين', this)">شرقي / للجنسين</button>
+        </div>
+
+        <div id="productList" class="product-list"></div>
+    </div>
+
+    <div class="cart-bar">
+        <div class="cart-inner">
+            <div class="cart-info">الطلبات المختارة: <span id="totalCount">0</span></div>
+            <button type="button" id="sendOrderBtn" class="wa-btn" onclick="sendOrder()" disabled>إرسال الطلب واتساب</button>
+        </div>
+    </div>
+
+    <script>
+        const catalogData = {
+            "شرقي / للجنسين": [
+                "بلاك افغانو", "بكرات روج احمر", "بكرات روج اصفر", "شهره", "مضاوي", "سلطان العطور",
+                "مسك طهاره", "مسك حرير", "مسك ابيض", "مسك رومان", "مسك انجليزي", "مسك الكعبه",
+                "مخلط بخور", "مخلط عرايس", "وصال", "انا الأبيض", "دعاء الجنه", "خمره قهوه",
+                "خمره", "عنبر", "عود ابيض", "عود عماني", "ديفين عود", "عود سلطان", "عود بوكيه",
+                "عود شيخه", "عود الأمير", "عود مبخر", "بلاك عود", "لومال الكسير", "لايتون",
+                "ميجا مار", "الثائر", "سويت كوفي", "امبريال فالي", "كوكو فانيل", "بيانكو لاتيه",
+                "اميره العرب", "مارشيمللو", "فانيليا 28", "برادا براديم", "يارا كاندي", "روز فانيليا"
+            ],
+            "حريمي": [
+                "اسكادا مون اسباركل", "اسكادا ماجنتزم", "اسكادا كولكشن", "اسكادا سكس جرافتي",
+                "اسكادا اسبشيال", "اندرا", "برتني اسبرز", "ربرت كفالي", "المبيا", "بربري هير",
+                "اسكندال", "كشمير", "توسكا", "رومبا", "كلوي نيرسيس", "كوبرا", "ليبر",
+                "كوكو شنل", "لاف ذا هفلي", "لاقي بيل", "فري سكس ناو", "بوما شل", "كول وتر بلو",
+                "ريد جولد", "فاوري", "رالف لورين", "كاسليا", "جادور", "كنزو فلور", "S.i ارماني",
+                "S.i", "هوجو W", "جوتش رش", "جوتش فلاور", "جود جيرل", "V.i.B W", "ويك اند",
+                "مونتانا", "سكس 212 W", "يارا"
+            ],
+            "رجالي": [
+                "اكوا جو", "اسنشال اسبورت", "انفكتوس", "اوبن", "انجل", "الترا مارين", "اكسريوس",
+                "امريكانا اسبورت", "اترنتي", "اسكلبشر", "الترا مال", "كريد انفنتوس", "اسمياكي",
+                "انفكتوس فكتوري", "اليور اسبورت", "باي جفنشي", "بلو جنز", "بوص اموشن",
+                "بلاك اوركيد", "بلاك بوشن", "بيور x.s", "بلاك x.s", "بلو فور مان", "بوجار",
+                "بوص", "بنك شوجر", "بلو شنل", "باد بوي", "روشاز", "جاجور", "جاجور كلاسك",
+                "جمي شو", "جوب", "جوب نايت فلايت", "جواد اليل", "3.G", "V.I.B", "C.K",
+                "جورج G.K", "XXL", "B.M.W", "سلفر شادو", "سكس M212", "سترونج روزيو",
+                "شنل بلاتنيوم", "دزير بلو", "شالز", "دنهل دزير", "شروتي", "سيجار",
+                "دنهل بيور سويت", "دركار", "دبل سيجار", "تراب الذهب", "شامبيون",
+                "دنهل كلاسيك", "تومي هيل", "دنهل لندن", "سوفاج", "سلفر سنت", "ليكزاز",
+                "لاكوست اسنشال", "لاكوست وايت", "لاكوست بلاك", "لاكوست بلو", "مرسيدس",
+                "لابيدوس فاتح", "لابيدوس غامق", "لفلي", "ملبرات مان", "سلفر بلاك",
+                "كريد سلفر", "كورس", "كنزو", "كريزي لاف", "ميد نايت", "كنارزما",
+                "كروم ليجند", "فهرنهايت", "فرزاتشي ايروس", "فيندي", "فوياج", "هوجو",
+                "هريرا 212", "ون مان شو فاتح", "ون مليون", "سوفاج الكسير"
+            ]
+        };
+
+        const products = [];
+        let idCounter = 1;
+        Object.keys(catalogData).forEach(function(cat) {
+            catalogData[cat].forEach(function(name) {
+                products.push({ id: idCounter++, name: name, category: cat });
+            });
+        });
+
+        let currentCategory = 'all';
+        const cart = {};
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function updateQty(id, delta) {
+            const current = cart[id] || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+            }
+            const valEl = document.getElementById('qty-' + id);
+            if (valEl) valEl.textContent = next;
+            updateCartBar();
+        }
+
+        function updateCartBar() {
+            let total = 0;
+            Object.values(cart).forEach(function(q) { total += q; });
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('sendOrderBtn').disabled = total === 0;
+        }
+
+        function renderProducts() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const listEl = document.getElementById('productList');
+            const filtered = products.filter(function(p) {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center;color:#64748b;padding:24px;">لا توجد نتائج مطابقة</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(function(p) {
+                const qty = cart[p.id] || 0;
+                return '<div class="product-item">' +
+                    '<div>' +
+                        '<div class="product-name">' + p.name + '</div>' +
+                        '<div class="product-cat">' + p.category + '</div>' +
+                    '</div>' +
+                    '<div class="qty-controls">' +
+                        '<button type="button" class="qty-btn" onclick="updateQty(' + p.id + ', -1)">-</button>' +
+                        '<span class="qty-val" id="qty-' + p.id + '">' + qty + '</span>' +
+                        '<button type="button" class="qty-btn" onclick="updateQty(' + p.id + ', 1)">+</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function sendOrder() {
+            const lines = ["أهلاً كرستال للعطور، أرغب في طلب العطور التالية:"];
+            products.forEach(function(p) {
+                if (cart[p.id]) {
+                    lines.push("- " + p.name + " (" + p.category + ") × " + cart[p.id]);
+                }
+            });
+            const msg = encodeURIComponent(lines.join("\n"));
+            window.open("https://wa.me/201061883011?text=" + msg, "_blank");
+        }
+
+        renderProducts();
+    </script>
+
+</body>
+</html>
