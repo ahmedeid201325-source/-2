@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كريستال للعطور</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background-color: #ffffff; color: #333; padding-bottom: 120px; }
+    
+    .header { text-align: center; padding: 40px 20px; background-color: #fff; border-bottom: 1px solid #eee; }
+    .header img { max-width: 100%; max-height: 300px; height: auto; border-radius: 10px; margin-bottom: 15px; }
+    .header h1 { color: #111; font-size: 2.2rem; }
+
+    .section { padding: 40px 20px; max-width: 900px; margin: 0 auto; }
+    .section h2 { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 25px; color: #333; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 15px; color: #222; }
+    .card input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-size: 1rem; }
+
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background-color: #fff; border-top: 1px solid #ccc;
+      padding: 15px 20px; text-align: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    .whatsapp-btn {
+      display: inline-block; padding: 15px 40px; background-color: #25d366; color: white;
+      text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="FB_IMG_1798164563792.jpg" alt="كريستال للعطور">
+    <h1>كريستال للعطور</h1>
+  </div>
+
+  <!-- قسم الرجالي -->
+  <div class="section">
+    <h2>العطور الرجالي</h2>
+    <div class="grid" id="men-section"></div>
+  </div>
+
+  <!-- قسم الحريمي -->
+  <div class="section">
+    <h2>العطور الحريمي</h2>
+    <div class="grid" id="women-section"></div>
+  </div>
+
+  <!-- قسم الشرقي -->
+  <div class="section">
+    <h2>العطور الشرقي</h2>
+    <div class="grid" id="oriental-section"></div>
+  </div>
+
+  <div class="cart-bar">
+    <a href="#" class="whatsapp-btn" id="whatsappBtn" onclick="sendOrder(event)">طلب عبر واتساب</a>
+  </div>
+
+  <script>
+    const men = [
+      "اكوا جو", "اسنشال اسبورت", "انفكتوس", "اوبن", "انجل", "الترا مارين", "اكسريوس", 
+      "امريكانا اسبورت", "اترنتي", "اسكلبشر", "الترا مال", "كريد انفنتوس", "اسمياكي", 
+      "انفكتوس فكتوري", "اليور اسبورت", "باي جفنشي", "بلو جنز", "بوص اموشن", "بلاك اوركيد", 
+      "بلاك بوشن", "بيور x.s", "بلاك x.s", "بلو فور مان", "بوجار", "بوص", "بنك شوجر", 
+      "بلو شنل", "باد بوي", "روشاز", "جاجور", "جاجور كلاسك", "جمي شو", "جوب", 
+      "جوب نايت فلايت", "جواد اليل", "3.G", "V.I.B", "C.K", "جورج G.K", "XXL", "B.M.W", 
+      "سلفر شادو", "سكس M212", "سترونج روزيو", "شنل بلاتنيوم", "دزير بلو", "شالز", 
+      "دنهل دزير", "شروتي", "سيجار", "دنهل بيور سويت", "دركار", "دبل سيجار", "تراب الذهب", 
+      "شامبيون", "دنهل كلاسيك", "تومي هيل", "دنهل لندن", "سوفاج", "سلفر سنت", "ليكزاز", 
+      "لاكوست اسنشال", "لاكوست وايت", "لاكوست بلاك", "لاكوست بلو", "مرسيدس", "لابيدوس فاتح", 
+      "لابيدوس غامق", "لفلي", "ملبرات مان", "سلفر بلاك", "كريد سلفر", "كورس", "كنزو", 
+      "كريزي لاف", "ميد نايت", "كنارزما", "كروم ليجند", "فهرنهايت", "فرزاتشي ايروس", 
+      "فيندي", "فوياج", "هوجو", "هريرا 212", "ون مان شو فاتح", "ون مليون", "سوفاج الكسير"
+    ];
+    
+    const women = [
+      "اسكادا مون اسباركل", "اسكادا ماجنتزم", "اسكادا كولكشن", "اسكادا جرافتي", "اسكادا اسبشيال", 
+      "اندرا", "برتني اسبرز", "ربرت كفالي", "المبيا", "بربري هير", "اسكندال", "كشمير", "توسكا", 
+      "رومبا", "كلوي نيرسيس", "كوبرا", "ليبر", "كوكو شنل", "لاف ذا هفلي", "لاقي بيل", "فري سكس ناو", 
+      "بوما شل", "كول وتر بلو", "ريد جولد", "فاوري", "رالف لورين", "كاسليا", "جادور", "كنزو فلور", 
+      "S.i ارماني", "S.i", "هوجو W", "جوتش رش", "جوتش فلاور", "جود جيرل", "V.i.B W", "ويك اند", "مونتانا", "يارا"
+    ];
+
+    const oriental = [
+      "بلاك افغانو", "بكرات روج احمر", "بكرات روج اصفر", "شهره", "مضاوي", "سلطان العطور", 
+      "مسك طهاره", "مسك حرير", "مسك ابيض", "مسك رومان", "مسك انجليزي", "مسك الكعبه", "مخلط بخور", 
+      "مخلط عرايس", "وصال", "انا الأبيض", "دعاء الجنه", "خمره قهوه", "خمره", "عنبر", "عود ابيض", 
+      "عود عماني", "ديفين عود", "عود سلطان", "عود بوكيه", "عود شيخه", "عود الأمير", "عود مبخر", 
+      "بلاك عود", "لومال الكسير", "لايتون", "ميجا مار", "الثائر", "سويت كوفي", "امبريال فالي", 
+      "كوكو فانيل", "بيانكو لاتيه", "اميره العرب", "مارشيمللو", "فانيليا 28", "برادا براديم", "يارا كاندي", "روز فانيليا"
+    ];
+
+    function createSection(list, containerId) {
+      const container = document.getElementById(containerId);
+      list.forEach(perfume => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>${perfume}</h3>
+          <input type="number" min="0" value="0" data-name="${perfume}" onchange="updateWhatsAppLink()">
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    createSection(men, 'men-section');
+    createSection(women, 'women-section');
+    createSection(oriental, 'oriental-section');
+
+    function updateWhatsAppLink() {
+      const inputs = document.querySelectorAll('input[type="number"]');
+      let orderText = "مرحباً، أود طلب العطور التالية:%0A";
+      let hasItems = false;
+
+      inputs.forEach(input => {
+        const qty = parseInt(input.value);
+        if (qty > 0) {
+          hasItems = true;
+          orderText += `- ${input.dataset.name}: ${qty} قطعة%0A`;
+        }
+      });
+
+      const btn = document.getElementById('whatsappBtn');
+      if (hasItems) {
+        btn.href = `https://wa.me/201061883011?text=${orderText}`;
+      } else {
+        btn.href = "#";
+      }
+    }
+
+    function sendOrder(event) {
+      const btn = document.getElementById('whatsappBtn');
+      if (btn.href.includes('#') && !btn.href.includes('?')) {
+        event.preventDefault();
+        alert('الرجاء تحديد الكمية المطلوبة أولاً.');
+      }
+    }
+  </script>
+
+</body>
+</html>
