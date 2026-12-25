@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كريستال للعطور - Crystal Perfumes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            text-align: right;
+        }
+        header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #d4af37;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h1 {
+            color: #d4af37;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+        .hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            background-color: #fcf9f2;
+        }
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 20px;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+        .hero p {
+            font-size: 18px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            display: inline-block;
+            width: 100%;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .product-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #1ebe5d;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #fcf9f2;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>كريستال للعطور</h1>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <!-- تم استبدال الفيديو بالصورة المطلوبة -->
+        <img src="FB_IMG_1798164563792.jpg" alt="كريستال للعطور">
+        <div class="hero-content">
+            <h2>فخامة الرائحة</h2>
+            <p>أجود وأرقى أنواع العطور العالمية والشرقية</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- العطور الرجالية -->
+        <section id="men">
+            <h2 class="section-title">العطور الرجالية</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <h3>عود ملكي</h3>
+                    <p>مزيج فاخر من العود الطبيعي والعنبر</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20عود%20ملكي" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+                <div class="product-card">
+                    <h3>سحر الشرق</h3>
+                    <p>عطر شرقي دافئ يناسب جميع المناسبات</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20سحر%20الشرق" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- العطور النسائية -->
+        <section id="women" style="margin-top: 50px;">
+            <h2 class="section-title">العطور النسائية</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <h3>زهرة الربيع</h3>
+                    <p>رائحة هادئة ومنعشة مستوحاة من الزهور الطبيعية</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20زهرة%20الربيع" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+                <div class="product-card">
+                    <h3>ليالي كريستال</h3>
+                    <p>عطر جذاب ومميز للسهرات والمناسبات الخاصة</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20ليالي%20كريستال" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- العطور التشاركية -->
+        <section id="unisex" style="margin-top: 50px;">
+            <h2 class="section-title">العطور التشاركية (الجنسين)</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <h3>مسك أبيض</h3>
+                    <p>نقاء وانتعاش يدوم طويلاً</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20مسك%20أبيض" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+                <div class="product-card">
+                    <h3>توباكو فانيلا</h3>
+                    <p>مزيج غني يجمع بين دفء التوباكو وحلاوة الفانيلا</p>
+                    <a href="https://wa.me/201061883011?text=مرحباً،%20أريد%20طلب%20عطر%20توباكو%20فانيلا" class="whatsapp-btn">اطلب عبر واتساب</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © كريستال للعطور</p>
+    </footer>
+
+</body>
+</html>
